@@ -6,6 +6,7 @@ Concept by [Rebecca Pearce Design](https://rebeccapearce.design).
 
 ## What's in it
 
+- Full menu in six tabbed sections, with extras
 - Hero with the café name, a live "open now / closed" badge (Barcelona time), and menu / directions buttons
 - About, menu highlights, photo gallery, Google reviews, opening hours and address, contact
 - Spanish first, with an ES / EN switch
@@ -27,7 +28,7 @@ Concept by [Rebecca Pearce Design](https://rebeccapearce.design).
 2. Run `python3 build.py`.
 3. Open `index.html` to check it.
 
-Menu items and prices live in the `items` array near the bottom of the template. Opening hours are in two places: the hours list in the "Visita" section and the `H` object in the script, which drives the live open/closed badge.
+The full menu (sections, items, prices and extras) lives in the `M` array near the bottom of the template. Opening hours are in two places: the hours list in the "Visita" section and the `H` object in the script, which drives the live open/closed badge.
 
 ## Still to confirm with the café
 

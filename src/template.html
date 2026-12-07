@@ -156,33 +156,41 @@ a{color:inherit}
 <style>
 .menuhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:34px}
 .menuhead>p{color:var(--mute);margin:0;max-width:40ch;font-size:15px}
-.items{list-style:none;margin:0;padding:0;display:grid;gap:0 64px}
-.items li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.items li:first-child{border-top:1px solid var(--line)}
-.items h3{font-size:clamp(22px,5.4vw,27px)}
-.items .p{font:500 17px Jost,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-.items .c{grid-column:1/-1;font-size:14px;color:var(--mute)}
-.items .c i{font-style:normal;color:var(--clay)}
-.beans{margin:30px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:15.5px}
-.beans b{font-weight:500;white-space:nowrap}
-.note{font-size:13px;color:var(--mute);margin:18px 0 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(6vw,22px));padding:2px max(6vw,22px) 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:500 14.5px Jost,sans-serif;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;min-height:42px;padding:0 16px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tabs button:hover{color:var(--ink);border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.panel{margin-top:18px;animation:fadein .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.items li span:first-child{font:500 clamp(19px,4.8vw,22px)/1.25 "Bodoni Moda",serif}
+.items .p{font:500 16.5px Jost,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pnote{font-size:14px;color:var(--mute);margin:0 0 4px}
+.extras{margin-top:20px;padding:16px 20px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.extras h3{font:500 14px Jost,sans-serif;color:var(--clay);margin:0 0 8px}
+.extras ul{list-style:none;margin:0;padding:0;display:grid;gap:4px 28px}
+.extras li{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.extras li b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;margin:0;padding:0}.tabs button{padding:0 10px}}
 .menugrid{display:grid;gap:40px}
 .trio{margin:0;border-radius:8px;overflow:hidden;background:#5a3a22}
 .trio img{height:auto;aspect-ratio:760/1204;object-fit:contain}
-@media(max-width:899px){.trio{width:min(78%,320px);justify-self:center}}
-@media(min-width:900px){.menugrid{grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}.trio{position:sticky;top:130px}}
+@media(max-width:899px){.trio{width:min(70%,280px);justify-self:center;order:2}}
+@media(min-width:900px){.menugrid{grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}.trio{position:sticky;top:130px}}
 </style>
 <section class="band" id="carta"><div class="wrap">
   <div class="menuhead">
     <div><p class="kick rv"><span lang="es">La carta</span><span lang="en">The menu</span></p>
-    <h2 class="rv" style="--d:.08s"><span lang="es">Algunos favoritos</span><span lang="en">A few favourites</span></h2></div>
-    <p><span lang="es">Una pequeña selección. La carta completa, con bebidas frías y especiales de temporada, te espera en el local.</span><span lang="en">A small selection. The full menu, with cold drinks and seasonal specials, is waiting for you at the café.</span></p>
+    <h2 class="rv" style="--d:.08s"><span lang="es">Nuestra carta</span><span lang="en">Our menu</span></h2></div>
+    <p class="rv" style="--d:.12s"><span lang="es">Café de especialidad, bebidas de autor y algo dulce o salado para acompañar.</span><span lang="en">Specialty coffee, signature drinks and something sweet or savoury on the side.</span></p>
   </div>
   <div class="menugrid">
   <figure class="trio rvi"><img src="{{trio}}" alt="Tres lattes con corazón: espirulina azul, matcha y café"></figure>
-  <div>
-  <ul class="items" id="items"></ul>
-  <div class="beans rv"><span><span lang="es">Café de especialidad en grano para casa, 250 g</span><span lang="en">Specialty coffee beans to take home, 250 g</span></span><b><span lang="es">desde</span><span lang="en">from</span> 13,50 €</b></div>
+  <div class="rv" style="--d:.1s">
+    <div class="tabs" role="tablist" id="mtabs" aria-label="Secciones de la carta"></div>
+    <div id="mpanels"></div>
   </div></div>
 </div></section>
 
@@ -332,15 +340,28 @@ a{color:inherit}
 
 <script>
 {
-  const items=[
-    {n:'Sukun Latte',p:'3,00 €',es:'Bebida de autor',en:'Signature drink',sig:1},
-    {n:'Rose Latte',p:'3,00 €',es:'Bebida de autor',en:'Signature drink',sig:1},
-    {n:'Moroccan Tea',p:'2,50 €',es:'Bebida de autor',en:'Signature drink'},
-    {n:'Matcha Latte',p:'3,80 €',es:'Bebida de autor',en:'Signature drink'},
-    {n:'Msemen',p:'3,50 €',es:'Panadería y desayuno',en:'Bakery & breakfast'},
-    {n:'Pão de Queijo',p:'3,50 €',es:'Panadería y desayuno',en:'Bakery & breakfast'}
+  const M=[
+    {id:'coffee',es:'Café',en:'Coffee',items:[['Espresso','1,90'],['Americano','2,20'],['Cortado','2,20'],['Cappuccino','2,40'],['Latte','2,60'],['Flat White','2,80']],
+      ex:[['Hielo','Ice','+0,20'],['Bebida de avena (Oatly)','Oat milk (Oatly)','+0,40'],['Leche sin lactosa','Lactose-free milk','+0,40'],['Sirope','Syrup','+0,50'],['Puré de fruta','Fruit purée','+1,00']]},
+    {id:'signature',es:'De autor',en:'Signature',items:[['Sukun Latte','3,00'],['Rose Latte','3,00'],['Matcha Latte','3,80'],['Chai Latte','3,80'],['Spirulina Latte','3,80'],['Moroccan Tea','2,50'],['Herbal Tea','2,00']]},
+    {id:'seasonal',es:'Temporada',en:'Seasonal',items:[['Fes Bloom','4,50'],['Ube Latte','4,50'],['Rose Matcha','4,50']]},
+    {id:'cold',es:'Fríos',en:'Cold drinks',items:[['Iced Latte','3,40'],['Iced Tea','3,50'],['Cold Brew','3,80'],['Iced Sukun','4,00'],['Iced Rose','4,00'],['Iced Matcha','4,00'],['Lemonade','4,00'],['Espresso Tonic','3,80'],['Fresh Orange Juice','3,00']]},
+    {id:'bakery',es:'Panadería',en:'Bakery',items:[['Pão de Queijo','3,50'],['Banana Bread','4,50'],['Brownie','3,00'],['Msemen','3,50'],['Avocado Toast','6,50'],['Cheese Bikini','3,50'],['Lemon Pie','4,50'],['Orange Cake','4,50']],
+      ex:[['Amlou','Amlou','+1,50'],['Miel','Honey','+1,20'],['Nocilla','Nocilla','+2,00'],['Quesito','Cream cheese','+0,80']]},
+    {id:'beans',es:'En grano',en:'Beans',note:['Café de especialidad para casa, bolsa de 250 g.','Specialty coffee to brew at home, 250 g bag.'],
+      items:[['Santa Sofía','13,50'],['Ky Kebero','14,50'],['Nabu','16,00'],['La Manantial','16,00'],['Eaagads','17,00'],['Blaq Soul','17,25'],['Kamundu','17,25'],['Vergel Decaf','17,55'],['Giku','18,00'],['La Palta','18,00'],['Bet El','19,00'],['El Morito','19,00'],['K. Tariku','19,50'],['La Muralla','19,80'],['Black Diamond','22,50'],['Black Diamond Honey','23,25']]}
   ];
-  document.getElementById('items').innerHTML=items.map((i,k)=>`<li class="rv" style="--d:${(k%2)*.08+Math.floor(k/2)*.06}s"><h3>${i.n}</h3><span class="p">${i.p}</span><span class="c"><span lang="es">${i.es}</span><span lang="en">${i.en}</span>${i.sig?' · <i><span lang="es">de la casa</span><span lang="en">house special</span></i>':''}</span></li>`).join('');
+  const L=(es,en)=>`<span lang="es">${es}</span><span lang="en">${en}</span>`;
+  const tabs=document.getElementById('mtabs'),panels=document.getElementById('mpanels');
+  tabs.innerHTML=M.map((c,k)=>`<button type="button" role="tab" id="t-${c.id}" aria-controls="p-${c.id}" aria-selected="${k===0}" tabindex="${k===0?0:-1}">${L(c.es,c.en)}</button>`).join('');
+  panels.innerHTML=M.map((c,k)=>`<div class="panel" role="tabpanel" id="p-${c.id}" aria-labelledby="t-${c.id}" ${k?'hidden':''}>
+    ${c.note?`<p class="pnote">${L(c.note[0],c.note[1])}</p>`:''}
+    <ul class="items">${c.items.map(([n,pr])=>`<li><span>${n}</span><span class="p">${pr} €</span></li>`).join('')}</ul>
+    ${c.ex?`<div class="extras"><h3>Extras</h3><ul>${c.ex.map(([es,en,pr])=>`<li><span>${L(es,en)}</span><b>${pr} €</b></li>`).join('')}</ul></div>`:''}
+  </div>`).join('');
+  const tbs=[...tabs.querySelectorAll('[role=tab]')];
+  const pick=(t,focus)=>{tbs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();t.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
+  tbs.forEach((b,k)=>{b.addEventListener('click',()=>pick(b));b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();pick(tbs[(k+d+tbs.length)%tbs.length],true)}})});
 
   const root=document.documentElement,btns=document.querySelectorAll('.lang button');
   const setLang=l=>{root.dataset.lang=l;root.lang=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('sukun-lang',l)}catch(e){}};
