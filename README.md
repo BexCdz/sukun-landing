@@ -9,6 +9,7 @@ Concept by [Rebecca Pearce Design](https://rebeccapearce.design).
 - Hero with the café name, a live "open now / closed" badge (Barcelona time), and menu / directions buttons
 - About, menu highlights, photo gallery, Google reviews, opening hours and address, contact
 - Spanish first, with an ES / EN switch
+- Google-ready business data (address, hours) and a link preview for sharing
 - Light and dark mode, scroll animations (off when the visitor prefers reduced motion)
 
 ## Files
@@ -30,7 +31,7 @@ Menu items and prices live in the `items` array near the bottom of the template.
 
 ## Still to confirm with the café
 
-- Phone / WhatsApp number (the WhatsApp and Call buttons are not linked yet)
+- Phone / WhatsApp number (to add WhatsApp and Call buttons; contact currently goes through Instagram DM)
 - Menu prices (taken from a menu posted on Instagram)
 - Higher-resolution originals of the photos
 
