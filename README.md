@@ -11,7 +11,7 @@ Concept by [Rebecca Pearce Design](https://rebeccapearce.design).
 - About, menu highlights, photo gallery, Google reviews, opening hours and address, contact
 - Spanish first, with an ES / EN switch
 - Google-ready business data (address, hours) and a link preview for sharing
-- Light and dark mode, scroll animations (off when the visitor prefers reduced motion)
+- Light and dark mode (follows the device, with a Claro / Oscuro switch in the footer), scroll animations (off when the visitor prefers reduced motion)
 
 ## Files
 
